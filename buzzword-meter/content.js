@@ -8,7 +8,8 @@ const buzzwords = [
     "proactive",
     "driven",
     "results-oriented",
-    "team player"
+    "team player",
+"next generation"
 ];
 
 const text = document.body.innerText.toLowerCase();
