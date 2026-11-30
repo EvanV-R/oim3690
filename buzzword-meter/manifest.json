@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Buzzword Meter",
+  "version": "1.0",
+  "description": "Counts buzzwords in job postings.",
+  "content_scripts": [
+    {
+      "matches": ["https://jobs.lever.co/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
