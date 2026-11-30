@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Talk #2 | When APIs Fail</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#091322;color:#eef5ff;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:70px 24px 45px;text-align:center;background:radial-gradient(ellipse at top,#204d7a,#091322 75%)}
+.tag{color:#73d6ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.12;margin:16px auto;max-width:850px}
+h2{font-size:28px;margin-top:0}
+.subtitle{color:#b9cce0;max-width:650px;margin:auto}
+main{max-width:1050px;margin:auto;padding:20px}
+section{background:#13243a;border:1px solid #2c4560;border-radius:20px;padding:30px;margin:25px 0}
+p{color:#c6d6e8}
+.highlight{color:#6dd6ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#1b304a;padding:22px;border-radius:14px;border:1px solid #36506d}
+.card h3{margin:8px 0}
+.emoji{font-size:32px}
+.diagram{display:flex;align-items:center;justify-content:space-around;gap:12px;margin:28px 0;flex-wrap:wrap}
+.node{background:#203e60;border:2px solid #4c96c7;border-radius:15px;padding:22px;text-align:center;min-width:180px}
+.node span{display:block;font-size:35px}
+.arrow{font-size:34px;color:#67d5ff;animation:move 1.4s infinite alternate}
+@keyframes move{from{transform:translateX(-7px);opacity:.4}to{transform:translateX(7px);opacity:1}}
+button{background:#3cbbf4;color:#071526;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;cursor:pointer;font-size:15px;margin:5px}
+button:hover{background:#88deff}
+button.secondary{background:#294764;color:white}
+#result{min-height:110px;background:#0a1a2d;border:1px solid #38536d;border-radius:12px;padding:22px;margin-top:20px;font-size:18px}
+.success{color:#7bf0ad}
+.error{color:#ff9c9c}
+.loading{color:#ffd47a}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.step{flex:1;min-width:150px;padding:18px;border-radius:12px;background:#1c3652;text-align:center}
+.number{font-size:25px;font-weight:bold;color:#71d8ff}
+.question{font-size:25px;color:white;font-weight:bold}
+.notes{background:#102c3b;border-left:4px solid #60d6f7;padding:20px;border-radius:8px}
+footer{text-align:center;padding:30px;color:#819bb5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.diagram{flex-direction:column}.arrow{transform:rotate(90deg);animation:none}section{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">OIM3690 • Lightning Talk #2 • Web</div>
+<h1>What Happens When an <span class="highlight">API Doesn't Respond?</span></h1>
+<p class="subtitle">Why websites fail, what users experience, and how developers can build better experiences.</p>
+</header>
+
+<main>
+
+<section>
+<h2>01 — What is an API?</h2>
+<p>An API allows a website to communicate with another service and request information.</p>
+
+<div class="diagram">
+<div class="node"><span>💻</span><strong>Your Website</strong><br><small>Sends a request</small></div>
+<div class="arrow">⟶</div>
+<div class="node"><span>☁️</span><strong>API Server</strong><br><small>Processes request</small></div>
+<div class="arrow">⟶</div>
+<div class="node"><span>📊</span><strong>Response</strong><br><small>Returns data</small></div>
+</div>
+
+<p><strong>Example:</strong> A weather website asks an API for the temperature. The API sends back data, and JavaScript displays it.</p>
+</section>
+
+<section>
+<h2>02 — Three Ways an API Can Fail</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">📡</div>
+<h3>Network Failure</h3>
+<p>The user loses internet access or the request never reaches the server.</p>
+</div>
+<div class="card">
+<div class="emoji">⏳</div>
+<h3>Slow Response</h3>
+<p>The server takes too long, leaving the user waiting without feedback.</p>
+</div>
+<div class="card">
+<div class="emoji">⚠️</div>
+<h3>Server Error</h3>
+<p>The API returns an error instead of the information the website needs.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>03 — Interactive API Demo</h2>
+<p>Try the buttons below to see how a website should respond in different situations.</p>
+
+<button onclick="runDemo('success')">✓ Successful Request</button>
+<button onclick="runDemo('error')" class="secondary">✕ Failed Request</button>
+<button onclick="runDemo('slow')" class="secondary">⏳ Slow Request</button>
+
+<div id="result" aria-live="polite">Click a button to simulate an API request.</div>
+
+<p><small>This is a simulated API demo, so it works reliably during a live presentation.</small></p>
+</section>
+
+<section>
+<h2>04 — How Developers Handle Failure</h2>
+<div class="flow">
+<div class="step"><div class="number">1</div><strong>Show Loading</strong><p>Let users know something is happening.</p></div>
+<div class="step"><div class="number">2</div><strong>Catch Errors</strong><p>Don't leave a blank or broken page.</p></div>
+<div class="step"><div class="number">3</div><strong>Offer Retry</strong><p>Give users a way to recover.</p></div>
+</div>
+
+<div class="notes">
+<strong>What I learned in OIM3690:</strong>
+<p>Getting an API request to work is only part of building a useful website. You also need to think about what happens when the request fails.</p>
+</div>
+</section>
+
+<section>
+<h2>05 — Class Discussion</h2>
+<p class="question">When building a website, would you prioritize adding more features or making existing features more reliable?</p>
+<p>Follow-up: Have you ever used a website that failed without telling you what went wrong?</p>
+</section>
+
+<section>
+<h2>Presenter Notes — About 90 Seconds</h2>
+<p><strong>Opening:</strong> For my second lightning talk, I wanted to explain something I learned while working with APIs in our class. An API allows a website to retrieve information from another service.</p>
+<p><strong>Diagram:</strong> Normally, the website sends a request, the server processes it, and the website receives data. But this process doesn't always work.</p>
+<p><strong>Failures:</strong> The user's internet connection might fail, the server could be slow, or the API could return an error. Even if your JavaScript is correct, the website might not receive the information it expects.</p>
+<p><strong>Demo:</strong> I built a quick simulation to show the difference between a successful request, a failed request, and a slow response. Notice how the website tells the user what's happening instead of showing a blank screen.</p>
+<p><strong>Takeaway:</strong> My biggest takeaway is that building a good website isn't just about making it work when everything goes right. It's also about making sure users understand what happens when something goes wrong.</p>
+<p><strong>Discussion:</strong> When you're building a website, is it more important to add new features or make the existing ones more reliable?</p>
+</section>
+
+</main>
+
+<footer>OIM3690 • Lightning Talk #2 • Built with HTML, CSS & JavaScript</footer>
+
+<script>
+let currentRequest = 0;
+
+function runDemo(type){
+  const result = document.getElementById("result");
+  const request = ++currentRequest;
+
+  result.className = "loading";
+  result.textContent = "⏳ Sending request to API...";
+
+  const delay = type === "slow" ? 3500 : 900;
+
+  setTimeout(() => {
+    if(request !== currentRequest) return;
+
+    if(type === "success"){
+      result.className = "success";
+      result.innerHTML =
+        "✓ Success!<br>API returned data: Temperature 72°F, Sunny.";
+    } else if(type === "error"){
+      result.className = "error";
+      result.innerHTML =
+        "✕ Request failed. The server could not provide data.<br><button onclick=\"runDemo('success')\">Try Again</button>";
+    } else {
+      result.className = "loading";
+      result.innerHTML =
+        "⚠ Slow response: The request took longer than expected.<br>Users should receive feedback while waiting.";
+    }
+  }, delay);
+}
+</script>
+
+</body>
+</html>
