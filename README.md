@@ -88,3 +88,8 @@ I selected the airport connection risk calculator for Mini Project 3.
 Through these projects, I practiced building interactive websites, working with JavaScript, making API requests, and deploying websites.
 
 I also learned how to use AI to assist with coding while reviewing, testing, and correcting the generated output.
+
+## Mini Project 4 - Real Estate Quick Analyzer
+
+- [GitHub Repository](https://github.com/EvanV-R/real-estate-analyzer)
+- [Live Website](https://evanv-r.github.io/real-estate-analyzer/)
