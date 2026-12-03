@@ -1,4 +1,11 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIM3690 | Course Playbook</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
@@ -61,7 +68,7 @@ nav a:hover{
 header{
   position:relative;
   overflow:hidden;
-  padding:110px 8%;
+  padding:90px 8%;
   background:
     linear-gradient(90deg,#101d18ee,#14271c88),
     repeating-linear-gradient(
@@ -72,7 +79,6 @@ header{
       #1c3324 140px
     );
   border-bottom:4px solid var(--green);
-  color:var(--white);
 }
 
 header::after{
@@ -82,13 +88,13 @@ header::after{
   bottom:25px;
   right:5%;
   width:25%;
-  border:2px solid #ffffff15;
+  border:2px solid #ffffff20;
   background:repeating-linear-gradient(
     0deg,
     transparent 0px,
     transparent 48px,
-    #ffffff12 48px,
-    #ffffff12 50px
+    #ffffff15 48px,
+    #ffffff15 50px
   );
   pointer-events:none;
 }
@@ -149,6 +155,38 @@ header p{
   color:var(--green);
 }
 
+.scoreboard{
+  max-width:1250px;
+  margin:25px auto 0;
+  padding:0 25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.score{
+  background:#111820;
+  border:1px solid var(--border);
+  padding:22px 12px;
+  text-align:center;
+  box-shadow:4px 4px #05080c;
+}
+
+.score strong{
+  display:block;
+  font-family:'Press Start 2P',monospace;
+  font-size:22px;
+  color:var(--green);
+  margin-bottom:12px;
+}
+
+.score span{
+  font-family:'Space Mono',monospace;
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+}
+
 main{
   max-width:1250px;
   margin:auto;
@@ -156,7 +194,7 @@ main{
 }
 
 section{
-  margin:50px 0 75px;
+  margin:45px 0 75px;
   scroll-margin-top:110px;
 }
 
@@ -230,7 +268,6 @@ section > h2::before{
   font-family:'Space Mono',monospace;
   font-size:10px;
   padding:5px 10px;
-  border-radius:0;
   font-weight:bold;
   text-transform:uppercase;
   letter-spacing:1px;
@@ -258,7 +295,6 @@ section > h2::before{
 }
 
 .featured{
-  position:relative;
   background:
     repeating-linear-gradient(
       0deg,
@@ -268,7 +304,6 @@ section > h2::before{
       #00000010 5px
     ),
     linear-gradient(120deg,#192d20,#17212a);
-  color:var(--white);
   border:2px solid #658b50;
   border-left:6px solid var(--green);
   border-radius:3px;
@@ -311,7 +346,6 @@ section > h2::before{
   text-decoration:none;
   font-family:'Space Mono',monospace;
   font-size:13px;
-  font-weight:500;
   transition:background .2s;
 }
 
@@ -344,10 +378,6 @@ footer strong{
   color:var(--gold);
 }
 
-footer a{
-  color:var(--green);
-}
-
 ::selection{
   background:var(--green);
   color:#080b10;
@@ -366,7 +396,7 @@ footer a{
 }
 
 @media(max-width:800px){
-  .grid,.links{
+  .grid,.links,.scoreboard{
     grid-template-columns:repeat(2,1fr);
   }
 
@@ -411,3 +441,467 @@ footer a{
   *{transition:none!important}
 }
 </style>
+</head>
+
+<body>
+
+<nav>
+  <strong>▣ OIM 3690</strong>
+
+  <div>
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#talks">Lightning Talks</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#logs">Logs</a>
+    <a href="#final">Final</a>
+  </div>
+</nav>
+
+<header id="home">
+
+  <div class="tag">
+    Babson College // Fall 2026
+  </div>
+
+  <h1>WEB DESIGN<br>WITH AI.</h1>
+
+  <div class="tag">
+    Season 2026 // Course Playbook
+  </div>
+
+  <p>
+    Welcome to my OIM3690 portfolio. Explore my
+    projects, interactive applications, experiments
+    and progress throughout the semester.
+  </p>
+
+  <a class="hero-button" href="#projects">
+    ▶ Explore My Work
+  </a>
+
+  <a class="hero-button" href="about-me.html">
+    About Me
+  </a>
+
+</header>
+
+<div class="scoreboard">
+
+  <div class="score">
+    <strong>04</strong>
+    <span>Mini Projects</span>
+  </div>
+
+  <div class="score">
+    <strong>02</strong>
+    <span>Lightning Talks</span>
+  </div>
+
+  <div class="score">
+    <strong>09</strong>
+    <span>Class Exercises</span>
+  </div>
+
+  <div class="score">
+    <strong>11</strong>
+    <span>Weekly Logs</span>
+  </div>
+
+</div>
+
+<main>
+
+<section id="projects">
+
+  <h2>01 — Project Playbook</h2>
+
+  <p class="description">
+    Building practical applications through web
+    development and artificial intelligence.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <span class="label">Mini Project 02</span>
+
+      <div class="emoji">📊</div>
+
+      <h3>Daily Productivity Tracker</h3>
+
+      <p>
+        Track daily productivity, review progress
+        and visualize performance over time.
+      </p>
+
+      <a class="button"
+        href="https://evanv-r.github.io/daily-productivity-tracker/">
+        ▶ Launch Project
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Mini Project 04</span>
+
+      <div class="emoji">🧩</div>
+
+      <h3>Buzzword Meter</h3>
+
+      <p>
+        A Chrome extension designed to identify
+        buzzwords and improve the reading experience.
+      </p>
+
+      <a class="button"
+        href="https://github.com/EvanV-R/oim3690/tree/main/buzzword-meter">
+        ▶ View Extension
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Source Code</span>
+
+      <div class="emoji">💻</div>
+
+      <h3>Course Repository</h3>
+
+      <p>
+        Explore my source code, project documentation
+        and development work on GitHub.
+      </p>
+
+      <a class="button"
+        href="https://github.com/EvanV-R/oim3690">
+        ▶ View Repository
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="talks">
+
+  <h2>02 — Lightning Talks</h2>
+
+  <p class="description">
+    Exploring important concepts in web development.
+  </p>
+
+  <div class="featured">
+
+    <div class="tag">
+      Featured Presentation // Lightning Talk 02
+    </div>
+
+    <h2>What Happens When an API Doesn't Respond?</h2>
+
+    <p>
+      An interactive, beach-themed presentation
+      exploring API failures, HTTP status codes,
+      error handling and the business importance
+      of reliable websites.
+    </p>
+
+    <a class="button"
+      href="lightning-talk-2/index.html">
+      ▶ Launch Presentation
+    </a>
+
+  </div>
+
+  <p>
+    <a href="https://oim3690.github.io/lightning/">
+      View all course lightning talks →
+    </a>
+  </p>
+
+</section>
+
+<section id="exercises">
+
+  <h2>03 — Training Ground</h2>
+
+  <p class="description">
+    Class exercises, experiments and smaller
+    applications developed throughout the semester.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+
+      <span class="label">Exercise 01</span>
+
+      <div class="emoji">🤖</div>
+
+      <h3>AI Chat</h3>
+
+      <p>
+        Experimenting with AI-powered interactions.
+      </p>
+
+      <a class="button" href="ai-chat.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 02</span>
+
+      <div class="emoji">📝</div>
+
+      <h3>To-Do List</h3>
+
+      <p>
+        An interactive task management application.
+      </p>
+
+      <a class="button" href="todo.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 03</span>
+
+      <div class="emoji">🔢</div>
+
+      <h3>Unit Converter</h3>
+
+      <p>
+        A practical tool for converting measurements.
+      </p>
+
+      <a class="button" href="converter.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 04</span>
+
+      <div class="emoji">💰</div>
+
+      <h3>Discount Calculator</h3>
+
+      <p>
+        Calculate discounts and adjusted prices.
+      </p>
+
+      <a class="button" href="discount.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 05</span>
+
+      <div class="emoji">🎲</div>
+
+      <h3>Fetch Something Fun</h3>
+
+      <p>
+        Exploring external APIs and data fetching.
+      </p>
+
+      <a class="button" href="fetch-fun.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 06</span>
+
+      <div class="emoji">🎵</div>
+
+      <h3>Playlist</h3>
+
+      <p>
+        An experiment in interactive web design.
+      </p>
+
+      <a class="button" href="playlist.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 07</span>
+
+      <div class="emoji">💬</div>
+
+      <h3>Message Board</h3>
+
+      <p>
+        Experimenting with posting messages.
+      </p>
+
+      <a class="button" href="post-message.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 08</span>
+
+      <div class="emoji">📧</div>
+
+      <h3>Contact Page</h3>
+
+      <p>
+        A webpage focused on contact information.
+      </p>
+
+      <a class="button" href="contact.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+    <div class="card">
+
+      <span class="label">Exercise 09</span>
+
+      <div class="emoji">👋</div>
+
+      <h3>Hello World</h3>
+
+      <p>
+        Exploring the foundations of HTML.
+      </p>
+
+      <a class="button" href="hello.html">
+        ▶ Open
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="logs">
+
+  <h2>04 — Season Progress</h2>
+
+  <p class="description">
+    Weekly learning logs documenting my progress,
+    challenges and lessons throughout the semester.
+  </p>
+
+  <div class="links" id="log-links"></div>
+
+</section>
+
+<section id="final">
+
+  <h2>05 — The Championship</h2>
+
+  <p class="description">
+    Final project and semester capstone.
+  </p>
+
+  <div class="featured">
+
+    <div class="tag">
+      Final Project // Coming Soon
+    </div>
+
+    <h2>Semester Capstone</h2>
+
+    <p>
+      Bringing together the skills, concepts and
+      development techniques learned throughout
+      OIM3690 into one final project.
+    </p>
+
+    <span class="label">
+      In Development
+    </span>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <strong>OIM3690 // COURSE PLAYBOOK</strong>
+
+  <p>
+    Babson College • Fall 2026
+  </p>
+
+  <a href="https://github.com/EvanV-R/oim3690">
+    GitHub Repository
+  </a>
+
+  &nbsp; // &nbsp;
+
+  <a href="https://oim3690.github.io/">
+    Official Course Website
+  </a>
+
+  <p>END OF PLAYBOOK</p>
+
+</footer>
+
+<script>
+
+const logs = [
+  [1,"wk01.md"],
+  [3,"wk.03.md"],
+  [4,"wk.04.md"],
+  [5,"wk05.md"],
+  [6,"wk.06.md"],
+  [7,"wk07.md"],
+  [8,"wk08.md"],
+  [9,"wk09.md"],
+  [10,"wk10.md"],
+  [11,"wk11.md"],
+  [12,"wk12.md"]
+];
+
+const container = document.getElementById("log-links");
+
+logs.forEach(([week,file])=>{
+
+  const link = document.createElement("a");
+
+  link.href =
+    "https://github.com/EvanV-R/oim3690/blob/main/logs/" + file;
+
+  link.textContent =
+    "▶ WEEK " + String(week).padStart(2,"0") + " // LOG";
+
+  container.appendChild(link);
+
+});
+
+</script>
+
+</body>
+</html>
