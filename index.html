@@ -1,15 +1,496 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Page</title>
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OIM3690 | My Course Portfolio</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#f4f7fa;
+  color:#183044;
+  line-height:1.6;
+}
+
+nav{
+  background:#102b40;
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+nav strong{color:white;font-size:20px}
+
+nav a{
+  color:#d6e8ed;
+  text-decoration:none;
+  margin:0 10px;
+  font-size:14px;
+}
+
+nav a:hover{color:#64e2cc}
+
+header{
+  padding:100px 8%;
+  background:linear-gradient(120deg,#102b40,#087f8c);
+  color:white;
+}
+
+.tag{
+  text-transform:uppercase;
+  letter-spacing:3px;
+  color:#9ce8db;
+  font-size:13px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(40px,6vw,72px);
+  line-height:1.1;
+  margin:20px 0;
+  letter-spacing:-2px;
+}
+
+header p{
+  color:#d3eae9;
+  font-size:19px;
+  max-width:650px;
+}
+
+.hero-button{
+  display:inline-block;
+  background:white;
+  color:#102b40;
+  text-decoration:none;
+  padding:13px 25px;
+  border-radius:30px;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 25px;
+}
+
+section{
+  margin:45px 0 65px;
+  scroll-margin-top:100px;
+}
+
+h2{
+  font-size:32px;
+  margin-bottom:5px;
+  letter-spacing:-1px;
+}
+
+.description{
+  color:#64748b;
+  margin-top:0;
+  margin-bottom:25px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border:1px solid #dce5ec;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 5px 20px #102b4008;
+  transition:transform .2s,box-shadow .2s;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #102b4015;
+}
+
+.emoji{font-size:36px}
+
+.card h3{margin:12px 0 5px}
+
+.card p{
+  color:#64748b;
+  font-size:14px;
+  flex:1;
+}
+
+.label{
+  background:#e0f4ef;
+  color:#087f8c;
+  font-size:11px;
+  padding:5px 10px;
+  border-radius:20px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.button{
+  display:inline-block;
+  color:white;
+  background:#087f8c;
+  padding:10px 18px;
+  border-radius:9px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.button:hover{background:#102b40}
+
+.featured{
+  background:linear-gradient(135deg,#073b4c,#087f8c);
+  color:white;
+  border-radius:22px;
+  padding:35px;
+}
+
+.featured p{color:#d6eeeb}
+
+.featured .button{
+  background:white;
+  color:#102b40;
+}
+
+.links{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.links a{
+  display:block;
+  padding:17px;
+  border:1px solid #dce5ec;
+  background:white;
+  border-radius:12px;
+  color:#183044;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.links a:hover{
+  background:#e0f4ef;
+  border-color:#087f8c;
+}
+
+footer{
+  text-align:center;
+  padding:40px 20px;
+  background:#102b40;
+  color:#c6dbe3;
+}
+
+footer a{color:#9ce8db}
+
+@media(max-width:800px){
+  .grid,.links{grid-template-columns:repeat(2,1fr)}
+  header{padding:65px 25px}
+}
+
+@media(max-width:500px){
+  .grid,.links{grid-template-columns:1fr}
+  nav a{margin:0 5px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+}
+</style>
 </head>
+
 <body>
-  <main class="content">
-    <h1>Welcome</h1>
-    <p>This page adjusts to different screen sizes.</p>
-  </main>
+
+<nav>
+  <strong>OIM3690 / Portfolio</strong>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#talks">Lightning Talks</a>
+    <a href="#exercises">Exercises</a>
+    <a href="#logs">Logs</a>
+  </div>
+</nav>
+
+<header id="home">
+  <div class="tag">Babson College • Fall 2026</div>
+
+  <h1>Web Design<br>with AI.</h1>
+
+  <p>
+    Welcome to my course portfolio. Explore the
+    websites, interactive tools, experiments and
+    projects I developed throughout OIM3690.
+  </p>
+
+  <a class="hero-button" href="#projects">
+    Explore My Work →
+  </a>
+
+  <a class="hero-button" href="about-me.html">
+    About Me
+  </a>
+</header>
+
+<main>
+
+<section id="projects">
+
+  <h2>Mini Projects</h2>
+
+  <p class="description">
+    Applying web development and AI to practical problems.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="label">Mini Project 02</span>
+      <div class="emoji">📊</div>
+      <h3>Daily Productivity Tracker</h3>
+      <p>
+        Track daily productivity, review progress
+        and visualize performance over time.
+      </p>
+      <a class="button"
+        href="https://evanv-r.github.io/daily-productivity-tracker/">
+        Launch Project →
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="label">Mini Project 04</span>
+      <div class="emoji">🧩</div>
+      <h3>Buzzword Meter</h3>
+      <p>
+        A Chrome extension designed to identify
+        buzzwords and improve the reading experience.
+      </p>
+      <a class="button"
+        href="https://github.com/EvanV-R/oim3690/tree/main/buzzword-meter">
+        View Extension →
+      </a>
+    </div>
+
+    <div class="card">
+      <span class="label">Course Repository</span>
+      <div class="emoji">💻</div>
+      <h3>All Course Projects</h3>
+      <p>
+        Explore my source code, project documentation
+        and development work on GitHub.
+      </p>
+      <a class="button"
+        href="https://github.com/EvanV-R/oim3690">
+        View GitHub →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="talks">
+
+  <h2>Lightning Talks</h2>
+
+  <p class="description">
+    Short presentations exploring important web
+    development concepts.
+  </p>
+
+  <div class="featured">
+
+    <div class="tag">⚡ Lightning Talk #2</div>
+
+    <h2>What Happens When an API Doesn't Respond?</h2>
+
+    <p>
+      An interactive, beach-themed presentation
+      exploring API failures, HTTP status codes,
+      error handling and the business importance
+      of reliable websites.
+    </p>
+
+    <a class="button" href="lightning-talk-2/index.html">
+      🌴 Launch Presentation →
+    </a>
+
+  </div>
+
+  <p>
+    <a href="https://oim3690.github.io/lightning/">
+      View the course Lightning Talks page →
+    </a>
+  </p>
+
+</section>
+
+<section id="exercises">
+
+  <h2>Class Exercises</h2>
+
+  <p class="description">
+    Smaller projects and experiments developed
+    throughout the semester.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>AI Chat</h3>
+      <p>Experimenting with AI-powered interactions.</p>
+      <a class="button" href="ai-chat.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📝</div>
+      <h3>To-Do List</h3>
+      <p>An interactive task management application.</p>
+      <a class="button" href="todo.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔢</div>
+      <h3>Unit Converter</h3>
+      <p>A practical conversion tool.</p>
+      <a class="button" href="converter.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💰</div>
+      <h3>Discount Calculator</h3>
+      <p>Calculate discounts and pricing.</p>
+      <a class="button" href="discount.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎲</div>
+      <h3>Fetch Something Fun</h3>
+      <p>Exploring external APIs and data fetching.</p>
+      <a class="button" href="fetch-fun.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎵</div>
+      <h3>Playlist</h3>
+      <p>An exercise in interactive web design.</p>
+      <a class="button" href="playlist.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💬</div>
+      <h3>Message Board</h3>
+      <p>Experimenting with posting messages.</p>
+      <a class="button" href="post-message.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📧</div>
+      <h3>Contact Page</h3>
+      <p>A web page focused on contact information.</p>
+      <a class="button" href="contact.html">Open →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👋</div>
+      <h3>Hello World</h3>
+      <p>Exploring the foundations of HTML.</p>
+      <a class="button" href="hello.html">Open →</a>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="logs">
+
+  <h2>Weekly Learning Logs</h2>
+
+  <p class="description">
+    Reflections, development progress and lessons
+    learned throughout the semester.
+  </p>
+
+  <div class="links" id="log-links"></div>
+
+</section>
+
+<section id="final">
+
+  <h2>Final Project</h2>
+
+  <div class="card">
+    <div class="emoji">🚀</div>
+    <h3>Semester Capstone</h3>
+    <p>Final project link to be added.</p>
+    <span class="label">Coming Soon</span>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>OIM3690 — Web Design with AI</strong>
+  <p>Babson College • Fall 2026</p>
+  <a href="https://github.com/EvanV-R/oim3690">
+    GitHub Repository
+  </a>
+  &nbsp; • &nbsp;
+  <a href="https://oim3690.github.io/">
+    Official Course Website
+  </a>
+</footer>
+
+<script>
+const logs = [
+  [1,"wk01.md"],
+  [3,"wk.03.md"],
+  [4,"wk.04.md"],
+  [5,"wk05.md"],
+  [6,"wk.06.md"],
+  [7,"wk07.md"],
+  [8,"wk08.md"],
+  [9,"wk09.md"],
+  [10,"wk10.md"],
+  [11,"wk11.md"],
+  [12,"wk12.md"]
+];
+
+const container = document.getElementById("log-links");
+
+logs.forEach(([week,file])=>{
+  const link = document.createElement("a");
+  link.href =
+    "https://github.com/EvanV-R/oim3690/blob/main/logs/" + file;
+  link.textContent = "📓 Week " + week + " →";
+  container.appendChild(link);
+});
+</script>
+
 </body>
 </html>
