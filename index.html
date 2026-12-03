@@ -1,104 +1,181 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OIM3690 | My Course Portfolio</title>
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --bg:#0c1017;
+  --panel:#171f29;
+  --green:#a3ef72;
+  --gold:#e8c46d;
+  --white:#edf2e9;
+  --muted:#a0adb9;
+  --border:#35433e;
+}
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
 
 body{
   margin:0;
-  font-family:"Segoe UI",Arial,sans-serif;
-  background:#f4f7fa;
-  color:#183044;
-  line-height:1.6;
+  font-family:'Space Grotesk',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
 }
 
 nav{
-  background:#102b40;
-  padding:20px 7%;
+  background:#080b10;
+  padding:23px 7%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  gap:15px;
+  gap:20px;
   position:sticky;
   top:0;
   z-index:100;
+  border-bottom:3px solid var(--green);
 }
 
-nav strong{color:white;font-size:20px}
+nav strong{
+  font-family:'Press Start 2P',monospace;
+  color:var(--green);
+  font-size:12px;
+  line-height:1.8;
+}
 
 nav a{
-  color:#d6e8ed;
+  color:var(--muted);
   text-decoration:none;
   margin:0 10px;
-  font-size:14px;
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  text-transform:uppercase;
 }
 
-nav a:hover{color:#64e2cc}
+nav a:hover{
+  color:var(--green);
+}
 
 header{
-  padding:100px 8%;
-  background:linear-gradient(120deg,#102b40,#087f8c);
-  color:white;
+  position:relative;
+  overflow:hidden;
+  padding:110px 8%;
+  background:
+    linear-gradient(90deg,#101d18ee,#14271c88),
+    repeating-linear-gradient(
+      90deg,
+      #23402c 0px,
+      #23402c 70px,
+      #1c3324 70px,
+      #1c3324 140px
+    );
+  border-bottom:4px solid var(--green);
+  color:var(--white);
+}
+
+header::after{
+  content:"";
+  position:absolute;
+  top:25px;
+  bottom:25px;
+  right:5%;
+  width:25%;
+  border:2px solid #ffffff15;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 48px,
+    #ffffff12 48px,
+    #ffffff12 50px
+  );
+  pointer-events:none;
+}
+
+header > *{
+  position:relative;
+  z-index:1;
 }
 
 .tag{
   text-transform:uppercase;
   letter-spacing:3px;
-  color:#9ce8db;
-  font-size:13px;
+  color:var(--gold);
+  font-family:'Space Mono',monospace;
+  font-size:12px;
   font-weight:bold;
 }
 
 h1{
-  font-size:clamp(40px,6vw,72px);
-  line-height:1.1;
-  margin:20px 0;
-  letter-spacing:-2px;
+  font-family:'Press Start 2P',monospace;
+  font-size:clamp(27px,4.4vw,60px);
+  line-height:1.65;
+  margin:25px 0;
+  color:var(--green);
+  text-shadow:5px 5px #080e09;
 }
 
 header p{
-  color:#d3eae9;
+  color:#c0d0c2;
   font-size:19px;
   max-width:650px;
 }
 
 .hero-button{
   display:inline-block;
-  background:white;
-  color:#102b40;
+  background:var(--green);
+  color:#101810;
   text-decoration:none;
-  padding:13px 25px;
-  border-radius:30px;
+  padding:15px 23px;
+  border:2px solid var(--green);
+  border-radius:2px;
+  font-family:'Space Mono',monospace;
+  font-size:13px;
+  text-transform:uppercase;
   font-weight:bold;
-  margin-top:15px;
+  margin:15px 8px 0 0;
+  box-shadow:4px 4px #050805;
+  transition:transform .15s;
+}
+
+.hero-button:hover{
+  transform:translate(-2px,-2px);
+  background:#c3ffa1;
+}
+
+.hero-button + .hero-button{
+  background:transparent;
+  color:var(--green);
 }
 
 main{
-  max-width:1200px;
+  max-width:1250px;
   margin:auto;
-  padding:30px 25px;
+  padding:35px 25px;
 }
 
 section{
-  margin:45px 0 65px;
-  scroll-margin-top:100px;
+  margin:50px 0 75px;
+  scroll-margin-top:110px;
 }
 
 h2{
-  font-size:32px;
-  margin-bottom:5px;
-  letter-spacing:-1px;
+  font-family:'Space Mono',monospace;
+  font-size:clamp(22px,3vw,30px);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
+  color:var(--gold);
+}
+
+section > h2::before{
+  content:"// ";
+  color:var(--green);
 }
 
 .description{
-  color:#64748b;
+  color:var(--muted);
   margin-top:0;
   margin-bottom:25px;
 }
@@ -110,12 +187,13 @@ h2{
 }
 
 .card{
-  background:white;
-  border:1px solid #dce5ec;
-  border-radius:18px;
-  padding:25px;
-  box-shadow:0 5px 20px #102b4008;
-  transition:transform .2s,box-shadow .2s;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-top:3px solid var(--green);
+  border-radius:3px;
+  padding:26px;
+  box-shadow:5px 5px #05080c;
+  transition:transform .2s,border-color .2s;
   display:flex;
   flex-direction:column;
   align-items:flex-start;
@@ -123,55 +201,97 @@ h2{
 
 .card:hover{
   transform:translateY(-5px);
-  box-shadow:0 12px 30px #102b4015;
+  border-color:var(--green);
 }
 
-.emoji{font-size:36px}
+.emoji{
+  font-size:34px;
+  margin-top:10px;
+}
 
-.card h3{margin:12px 0 5px}
+.card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;
+  letter-spacing:-.5px;
+  margin:12px 0 5px;
+  color:var(--white);
+}
 
 .card p{
-  color:#64748b;
-  font-size:14px;
+  color:var(--muted);
+  font-size:15px;
   flex:1;
 }
 
 .label{
-  background:#e0f4ef;
-  color:#087f8c;
-  font-size:11px;
+  background:#26372a;
+  border:1px solid #4d6c46;
+  color:var(--green);
+  font-family:'Space Mono',monospace;
+  font-size:10px;
   padding:5px 10px;
-  border-radius:20px;
+  border-radius:0;
   font-weight:bold;
   text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 .button{
   display:inline-block;
-  color:white;
-  background:#087f8c;
-  padding:10px 18px;
-  border-radius:9px;
+  color:var(--green);
+  background:#101810;
+  border:1px solid #557e46;
+  padding:11px 18px;
+  border-radius:2px;
   text-decoration:none;
-  font-size:14px;
+  font-family:'Space Mono',monospace;
+  font-size:12px;
   font-weight:bold;
+  text-transform:uppercase;
   margin-top:10px;
+  transition:background .15s;
 }
 
-.button:hover{background:#102b40}
+.button:hover{
+  background:var(--green);
+  color:#101810;
+}
 
 .featured{
-  background:linear-gradient(135deg,#073b4c,#087f8c);
-  color:white;
-  border-radius:22px;
+  position:relative;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 4px,
+      #00000010 4px,
+      #00000010 5px
+    ),
+    linear-gradient(120deg,#192d20,#17212a);
+  color:var(--white);
+  border:2px solid #658b50;
+  border-left:6px solid var(--green);
+  border-radius:3px;
   padding:35px;
+  box-shadow:6px 6px #05080c;
 }
 
-.featured p{color:#d6eeeb}
+.featured h2{
+  color:var(--white);
+  text-transform:none;
+}
+
+.featured p{
+  color:#b9c9bf;
+}
 
 .featured .button{
-  background:white;
-  color:#102b40;
+  background:var(--green);
+  color:#101810;
+}
+
+.featured .button:hover{
+  background:#d1ffb7;
 }
 
 .links{
@@ -183,314 +303,111 @@ h2{
 .links a{
   display:block;
   padding:17px;
-  border:1px solid #dce5ec;
-  background:white;
-  border-radius:12px;
-  color:#183044;
+  border:1px solid var(--border);
+  border-left:3px solid var(--green);
+  background:var(--panel);
+  border-radius:2px;
+  color:var(--white);
   text-decoration:none;
+  font-family:'Space Mono',monospace;
+  font-size:13px;
   font-weight:500;
+  transition:background .2s;
 }
 
 .links a:hover{
-  background:#e0f4ef;
-  border-color:#087f8c;
+  background:#26372a;
+  border-color:var(--green);
+  color:var(--green);
+}
+
+a{
+  color:var(--green);
+}
+
+a:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:5px;
 }
 
 footer{
   text-align:center;
-  padding:40px 20px;
-  background:#102b40;
-  color:#c6dbe3;
+  padding:45px 20px;
+  background:#080b10;
+  color:var(--muted);
+  border-top:3px solid var(--green);
+  font-family:'Space Mono',monospace;
+  font-size:12px;
 }
 
-footer a{color:#9ce8db}
+footer strong{
+  color:var(--gold);
+}
+
+footer a{
+  color:var(--green);
+}
+
+::selection{
+  background:var(--green);
+  color:#080b10;
+}
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#080b10;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#405b39;
+}
 
 @media(max-width:800px){
-  .grid,.links{grid-template-columns:repeat(2,1fr)}
-  header{padding:65px 25px}
+  .grid,.links{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  header{
+    padding:65px 25px;
+  }
+
+  nav{
+    position:relative;
+  }
+
+  header::after{
+    display:none;
+  }
 }
 
 @media(max-width:500px){
-  .grid,.links{grid-template-columns:1fr}
-  nav a{margin:0 5px}
+  .grid,.links{
+    grid-template-columns:1fr;
+  }
+
+  nav a{
+    margin:0 5px;
+    font-size:10px;
+  }
+
+  h1{
+    font-size:25px;
+  }
+
+  main{
+    padding:20px;
+  }
+
+  .featured{
+    padding:23px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .card{transition:none}
+  *{transition:none!important}
 }
 </style>
-</head>
-
-<body>
-
-<nav>
-  <strong>OIM3690 / Portfolio</strong>
-  <div>
-    <a href="#home">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#talks">Lightning Talks</a>
-    <a href="#exercises">Exercises</a>
-    <a href="#logs">Logs</a>
-  </div>
-</nav>
-
-<header id="home">
-  <div class="tag">Babson College • Fall 2026</div>
-
-  <h1>Web Design<br>with AI.</h1>
-
-  <p>
-    Welcome to my course portfolio. Explore the
-    websites, interactive tools, experiments and
-    projects I developed throughout OIM3690.
-  </p>
-
-  <a class="hero-button" href="#projects">
-    Explore My Work →
-  </a>
-
-  <a class="hero-button" href="about-me.html">
-    About Me
-  </a>
-</header>
-
-<main>
-
-<section id="projects">
-
-  <h2>Mini Projects</h2>
-
-  <p class="description">
-    Applying web development and AI to practical problems.
-  </p>
-
-  <div class="grid">
-
-    <div class="card">
-      <span class="label">Mini Project 02</span>
-      <div class="emoji">📊</div>
-      <h3>Daily Productivity Tracker</h3>
-      <p>
-        Track daily productivity, review progress
-        and visualize performance over time.
-      </p>
-      <a class="button"
-        href="https://evanv-r.github.io/daily-productivity-tracker/">
-        Launch Project →
-      </a>
-    </div>
-
-    <div class="card">
-      <span class="label">Mini Project 04</span>
-      <div class="emoji">🧩</div>
-      <h3>Buzzword Meter</h3>
-      <p>
-        A Chrome extension designed to identify
-        buzzwords and improve the reading experience.
-      </p>
-      <a class="button"
-        href="https://github.com/EvanV-R/oim3690/tree/main/buzzword-meter">
-        View Extension →
-      </a>
-    </div>
-
-    <div class="card">
-      <span class="label">Course Repository</span>
-      <div class="emoji">💻</div>
-      <h3>All Course Projects</h3>
-      <p>
-        Explore my source code, project documentation
-        and development work on GitHub.
-      </p>
-      <a class="button"
-        href="https://github.com/EvanV-R/oim3690">
-        View GitHub →
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<section id="talks">
-
-  <h2>Lightning Talks</h2>
-
-  <p class="description">
-    Short presentations exploring important web
-    development concepts.
-  </p>
-
-  <div class="featured">
-
-    <div class="tag">⚡ Lightning Talk #2</div>
-
-    <h2>What Happens When an API Doesn't Respond?</h2>
-
-    <p>
-      An interactive, beach-themed presentation
-      exploring API failures, HTTP status codes,
-      error handling and the business importance
-      of reliable websites.
-    </p>
-
-    <a class="button" href="lightning-talk-2/index.html">
-      🌴 Launch Presentation →
-    </a>
-
-  </div>
-
-  <p>
-    <a href="https://oim3690.github.io/lightning/">
-      View the course Lightning Talks page →
-    </a>
-  </p>
-
-</section>
-
-<section id="exercises">
-
-  <h2>Class Exercises</h2>
-
-  <p class="description">
-    Smaller projects and experiments developed
-    throughout the semester.
-  </p>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="emoji">🤖</div>
-      <h3>AI Chat</h3>
-      <p>Experimenting with AI-powered interactions.</p>
-      <a class="button" href="ai-chat.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📝</div>
-      <h3>To-Do List</h3>
-      <p>An interactive task management application.</p>
-      <a class="button" href="todo.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🔢</div>
-      <h3>Unit Converter</h3>
-      <p>A practical conversion tool.</p>
-      <a class="button" href="converter.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">💰</div>
-      <h3>Discount Calculator</h3>
-      <p>Calculate discounts and pricing.</p>
-      <a class="button" href="discount.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎲</div>
-      <h3>Fetch Something Fun</h3>
-      <p>Exploring external APIs and data fetching.</p>
-      <a class="button" href="fetch-fun.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎵</div>
-      <h3>Playlist</h3>
-      <p>An exercise in interactive web design.</p>
-      <a class="button" href="playlist.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">💬</div>
-      <h3>Message Board</h3>
-      <p>Experimenting with posting messages.</p>
-      <a class="button" href="post-message.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📧</div>
-      <h3>Contact Page</h3>
-      <p>A web page focused on contact information.</p>
-      <a class="button" href="contact.html">Open →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">👋</div>
-      <h3>Hello World</h3>
-      <p>Exploring the foundations of HTML.</p>
-      <a class="button" href="hello.html">Open →</a>
-    </div>
-
-  </div>
-
-</section>
-
-<section id="logs">
-
-  <h2>Weekly Learning Logs</h2>
-
-  <p class="description">
-    Reflections, development progress and lessons
-    learned throughout the semester.
-  </p>
-
-  <div class="links" id="log-links"></div>
-
-</section>
-
-<section id="final">
-
-  <h2>Final Project</h2>
-
-  <div class="card">
-    <div class="emoji">🚀</div>
-    <h3>Semester Capstone</h3>
-    <p>Final project link to be added.</p>
-    <span class="label">Coming Soon</span>
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-  <strong>OIM3690 — Web Design with AI</strong>
-  <p>Babson College • Fall 2026</p>
-  <a href="https://github.com/EvanV-R/oim3690">
-    GitHub Repository
-  </a>
-  &nbsp; • &nbsp;
-  <a href="https://oim3690.github.io/">
-    Official Course Website
-  </a>
-</footer>
-
-<script>
-const logs = [
-  [1,"wk01.md"],
-  [3,"wk.03.md"],
-  [4,"wk.04.md"],
-  [5,"wk05.md"],
-  [6,"wk.06.md"],
-  [7,"wk07.md"],
-  [8,"wk08.md"],
-  [9,"wk09.md"],
-  [10,"wk10.md"],
-  [11,"wk11.md"],
-  [12,"wk12.md"]
-];
-
-const container = document.getElementById("log-links");
-
-logs.forEach(([week,file])=>{
-  const link = document.createElement("a");
-  link.href =
-    "https://github.com/EvanV-R/oim3690/blob/main/logs/" + file;
-  link.textContent = "📓 Week " + week + " →";
-  container.appendChild(link);
-});
-</script>
-
-</body>
-</html>
