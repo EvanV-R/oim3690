@@ -1,4 +1,7 @@
 
+- [Mini Project 1 – Tru-Pak Moving Systems](https://github.com/EvanV-R/tru-pak-moving-systems)
+
+
 # OIM3690 — Web Technologies and AI
 
 This repository contains my coursework, JavaScript exercises, and web development projects for OIM3690 at Babson College.
