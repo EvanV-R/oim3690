@@ -96,3 +96,9 @@ I also learned how to use AI to assist with coding while reviewing, testing, and
 
 - [GitHub Repository](https://github.com/EvanV-R/real-estate-analyzer)
 - [Live Website](https://evanv-r.github.io/real-estate-analyzer/)
+
+## Final Project — DealIQ
+
+DealIQ helps users evaluate a rental property by comparing nearby rents and testing how a drop in rent would affect annual cash flow.
+
+[Open the live DealIQ website](https://dealiq-ashy.vercel.app) · [View the project on GitHub](https://github.com/EvanV-R/dealiq)
